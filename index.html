@@ -174,6 +174,9 @@
   body.playing .bars i:nth-child(4){animation-delay:.1s}
   body.playing .bars i:nth-child(5){animation-delay:.25s}
   @keyframes bar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+  .step.on .art.pop{animation:cuePop .45s ease-out}
+  @keyframes cuePop{from{transform:scale(.8);opacity:.3}to{transform:scale(1);opacity:1}}
+  .cue{font-family:Georgia,serif;font-size:15px;line-height:1.45;color:var(--muted);margin:0 0 6px;min-height:3em}
 </style>
 </head>
 <body>
@@ -218,6 +221,7 @@
           <div class="step" data-step="listen">
             <div class="today">THE STORY</div>
             <div class="art big">🌍</div>
+            <p class="cue" id="cue">God made the whole wide world.</p>
             <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
             <div class="progress"><i id="prog"></i></div>
             <div class="playing" id="audioState">Playing…</div>
@@ -304,8 +308,31 @@
   audio.addEventListener('play',  () => document.body.classList.add('playing'));
   audio.addEventListener('pause', () => document.body.classList.remove('playing'));
   audio.addEventListener('ended', () => document.body.classList.remove('playing'));
+  // narration cues: whisper-timed sentence starts
+  const cues = [
+    [0,    '🌍', 'God made the whole wide world.'],
+    [2.42, '🌑', 'In the beginning, it was dark and very quiet.'],
+    [6.20, '✨', 'Then God said, let there be light — and there was light.'],
+    [10.36,'🌊', 'God made the sky and the sea and the green land.'],
+    [14.02,'☀️', 'God made the sun and the moon and the stars.'],
+    [17.50,'🐟', 'God made the fish in the water and the birds in the sky.'],
+    [21.34,'🐘', 'And every animal that walks on the earth.'],
+    [24.26,'🧒', 'And then God made people. God made you.'],
+    [27.52,'🌎', 'And God saw everything he had made.'],
+    [30.76,'❤️', 'And it was very good.']
+  ];
+  const cueArt = document.querySelector('.step[data-step="listen"] .art');
+  const cueEl = document.getElementById('cue');
+  let cueI = 0;
   audio.addEventListener('timeupdate', () => {
     if (audio.duration) prog.style.width = (audio.currentTime / audio.duration * 100) + '%';
+    let i = 0;
+    for (let k = 0; k < cues.length; k++) if (audio.currentTime >= cues[k][0]) i = k;
+    if (i === cueI) return;
+    cueI = i;
+    cueArt.textContent = cues[i][1];
+    cueEl.textContent = cues[i][2];
+    cueArt.classList.remove('pop'); void cueArt.offsetWidth; cueArt.classList.add('pop');
   });
   audio.addEventListener('ended', () => {
     prog.style.width = '100%';
