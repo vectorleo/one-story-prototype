@@ -113,19 +113,24 @@
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
   /* ---- mobile: last in the cascade so it actually wins ---- */
+  /* no sideways scroll, ever */
+  html,body{max-width:100%;overflow-x:hidden}
+  .page{max-width:100%}
+
   @media(max-width:820px){
-    html,body{-webkit-text-size-adjust:100%}
-    .page{grid-template-columns:1fr;gap:0;padding:0}
-    .hero{padding:calc(26px + env(safe-area-inset-top)) 20px 8px}
+    html,body{-webkit-text-size-adjust:100%;overflow-x:hidden}
+    .page{grid-template-columns:1fr;gap:0;padding:0 14px;max-width:100%}
+    .hero{padding:calc(26px + env(safe-area-inset-top)) 6px 8px;min-width:0}
     h1{font-size:27px}
     .sub{font-size:15px;margin-bottom:16px}
     .waitlist{flex-wrap:wrap}
     .waitlist input{min-width:0;flex:1 1 160px;font-size:16px}
     .waitlist button{flex:1 0 auto;padding:14px 16px}
     .principles{margin-top:24px}
-    .demo{padding:16px 0 0}
+    .demo{padding:16px 0 0;min-width:0}
     .phone{width:100%;max-width:none;padding:0;background:transparent;border-radius:0;box-shadow:none}
-    .screen{border-radius:0;min-height:100dvh}
+    .screen{border-radius:26px;min-height:calc(100dvh - 28px);
+      box-shadow:0 18px 40px rgba(42,38,34,.14), 0 2px 8px rgba(42,38,34,.08)}
     .statusbar{display:none}
     .step{padding:22px 22px calc(26px + env(safe-area-inset-bottom))}
     .art{font-size:58px}
